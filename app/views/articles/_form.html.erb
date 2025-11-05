@@ -1,0 +1,43 @@
+<%= form_with model: @article, local: true do |f| %>
+  <div class="mb-3">
+    <%= f.label :title, "Titre", class: "form-label fw-bold" %>
+    <%= f.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :content, "Contenu", class: "form-label fw-bold" %>
+    <%= f.text_area :content, rows: 6, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :source_url, "Lien vers la source (JT / article)", class: "form-label fw-bold" %>
+    <%= f.text_field :source_url, class: "form-control" %>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col">
+      <%= f.label :published_at, "Date de publication", class: "form-label fw-bold" %>
+      <%= f.datetime_select :published_at, class: "form-control" %>
+    </div>
+    <div class="col-auto d-flex align-items-end">
+      <%= f.check_box :is_current %>
+      <%= f.label :is_current, "Débat du jour", class: "ms-1" %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :photo, "Image principale", class: "form-label fw-bold" %>
+    <%= f.file_field :photo, direct_upload: true, class: "form-control" %>
+  </div>
+
+  <% if @article.photo.attached? %>
+    <div class="mb-3">
+      <p class="fw-bold">Aperçu actuel :</p>
+      <%= image_tag @article.photo, height: 200, width: 200, crop: "fill", class: "img-fluid rounded" %>
+    </div>
+  <% end %>
+
+  <div class="mt-4">
+    <%= f.submit class: "btn btn-dark" %>
+  </div>
+<% end %>

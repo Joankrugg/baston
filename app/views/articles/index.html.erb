@@ -1,0 +1,20 @@
+<div class="container py-5">
+  <h2>🗂️ Les débats précédents</h2>
+  <% @articles.each do |article| %>
+    <div class="mb-4">
+      <% if article.photo.attached? %>
+      <%= image_tag article.photo, height: 200, width: 200, crop: "fill",
+                    class: "img-fluid rounded mb-3",
+                    alt: article.title %>
+      <% end %>
+      <h5><%= link_to article.title, article_path(article) %></h5>
+      <p><%= article.published_at.strftime("%d %B %Y") %></p>
+      <% stats = article.stance_stats %>
+      <small>
+        Bonne : <%= stats[:good] %>%, Mauvaise : <%= stats[:bad] %>%,
+        Nuancé : <%= stats[:nuanced] %>%, Sans intérêt : <%= stats[:uninteresting] %>%
+      </small>
+    </div>
+  <% end %>
+</div>
+

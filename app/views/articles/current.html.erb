@@ -1,0 +1,6 @@
+<div class="p-5 mb-4 bg-white rounded shadow-sm text-center">
+  <h1 class="display-6 mb-3">Le sujet du jour</h1>
+  <h2 class="fw-bold" style="color:#002A5C;"><%= @article.title %></h2>
+  <p class="lead"><%= truncate(@article.content, length: 180) %></p>
+  <a href="<%= article_path(@article) %>" class="cta-bagarre mt-3 d-inline-block">Entrer dans la bagarre</a>
+</div>

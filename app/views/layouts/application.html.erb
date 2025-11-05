@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Bagarre Quotidienne</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <%= stylesheet_link_tag "custom", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body style="background-color:#FAFAFA; font-family:'Inter', sans-serif; color:#1C1C1C;">
+    <!-- Header -->
+    <header class="border-bottom bg-white py-3 sticky-top">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a href="/" class="text-decoration-none" style="color:#002A5C; font-family:'Playfair Display',serif; font-weight:700; font-size:1.5rem;">
+          🥊 Bagarre Quotidienne
+        </a>
+        <nav>
+          <a href="/" class="text-dark text-decoration-none mx-2 fw-medium">Accueil</a>
+          <a href="/articles" class="text-dark text-decoration-none mx-2 fw-medium">Débats</a>
+        </nav>
+
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="container py-5">
+      <%= yield %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-top bg-white py-4 text-center">
+      <p class="mb-0 small text-muted">
+        © <%= Date.today.year %> Bagarre Quotidienne — Média libre, pas neutre ⚖️
+      </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

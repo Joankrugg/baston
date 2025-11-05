@@ -1,0 +1,11 @@
+<%= form_with model: comment, data: { turbo_frame: "_top" } do |f| %>
+  <div class="row mb-2">
+    <div class="col"><%= f.text_field :user_name, placeholder: "Votre prénom", class: "form-control" %></div>
+  </div>
+  <div class="mb-2">
+    <%= f.select :stance, [["Bonne chose","good"],["Mauvaise chose","bad"],["Nuancé","nuanced"],["Sans intérêt","uninteresting"]], {}, class: "form-select" %>
+  </div>
+  <div class="mb-2"><%= f.text_area :body, placeholder: "Votre avis sur ce sujet...", class: "form-control" %></div>
+  <%= f.hidden_field :article_id, value: article.id %>
+  <%= f.submit "Publier", class: "btn btn-dark" %>
+<% end %>

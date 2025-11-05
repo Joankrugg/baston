@@ -1,0 +1,19 @@
+<div id="barometer" class="mt-4">
+  <h4>📊 Le baromètre citoyen</h4>
+  <% stats = article.stance_stats %>
+
+  <% colors = { good: "success", bad: "danger", nuanced: "warning", uninteresting: "secondary" } %>
+
+  <% stats.each do |key, value| %>
+    <div class="mb-2">
+      <div class="d-flex justify-content-between">
+        <span><%= key.to_s.humanize %></span>
+        <span><%= value %>%</span>
+      </div>
+      <div class="progress" style="height:6px;">
+        <div class="progress-bar bg-<%= colors[key] %>" role="progressbar"
+          style="width: <%= value %>%"></div>
+      </div>
+    </div>
+  <% end %>
+</div>

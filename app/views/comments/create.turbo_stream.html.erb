@@ -1,0 +1,2 @@
+<%= turbo_stream.prepend "comments", partial: "comments/comment", locals: { comment: @comment } %>
+<%= turbo_stream.replace "barometer", partial: "articles/barometer", locals: { article: @article } %>

@@ -1,0 +1,70 @@
+<div class="text-center py-5 bg-white rounded shadow-sm">
+  <h1 class="fw-bold mb-3" style="color:#002A5C;">Chaque jour, le JT. Chaque jour, la parole au public.</h1>
+  <% if @article&.photo&.attached? %>
+  <%= image_tag @article.photo, height: 400, width: 1200, crop: "fill",
+                class: "img-fluid rounded shadow-sm mb-4",
+                alt: @article.title %>
+  <% end %>
+  <p class="lead text-muted mb-4">
+    Reprenons la conversation que d'autres monopolisent.
+    Une actualité, quatre réactions : bonne chose, mauvaise chose, nuancé, ou sans intérêt.
+  </p>
+  <a href="<%= article_path(@article) %>" class="cta-bagarre">Entrer dans la bagarre</a>
+</div>
+
+<div class="my-5 text-center">
+  <h2 class="mb-3" style="color:#002A5C;">🧭 Le concept</h2>
+  <p class="text-muted">
+    <strong>Bagarre Quotidienne</strong> transforme le sujet du JT en espace d’expression citoyenne.
+    Ici, pas de chroniqueurs, pas de buzz. Juste l’opinion publique brute, dans toute sa nuance.
+  </p>
+</div>
+
+<div class="my-5 text-center">
+  <h2 class="mb-3" style="color:#002A5C;">🧑‍🤝‍🧑 Rejoindre la conversation</h2>
+  <p class="text-muted">Choisissez votre camp… ou votre indifférence.
+  Exprimez-vous, votez, ou observez la France penser en direct.</p>
+</div>
+
+<div class="my-5">
+  <h3 class="text-center mb-4" style="color:#002A5C;">📺 Le débat du jour</h3>
+  <% if @article.present? %>
+    <div class="p-4 bg-white rounded shadow-sm">
+      <h4><%= @article.title %></h4>
+      <p class="text-muted"><%= truncate(@article.content, length: 180) %></p>
+      <a href="<%= article_path(@article) %>" class="btn btn-outline-dark">Découvrir et réagir</a>
+    </div>
+  <% else %>
+    <p class="text-muted text-center">Aucun sujet publié aujourd’hui.</p>
+  <% end %>
+</div>
+
+<% if @yesterday_article.present? %>
+  <div class="my-5">
+    <h3 class="text-center mb-4" style="color:#002A5C;">📊 Le débat d’hier en chiffres</h3>
+    <div class="p-4 bg-white rounded shadow-sm">
+      <h5><%= @yesterday_article.title %></h5>
+      <p class="text-muted mb-3"><%= truncate(@yesterday_article.content, length: 160) %></p>
+
+      <% stats = @yesterday_article.stance_stats %>
+      <% colors = { good: "success", bad: "danger", nuanced: "warning", uninteresting: "secondary" } %>
+
+      <% stats.each do |key, value| %>
+        <div class="mb-2">
+          <div class="d-flex justify-content-between">
+            <span><%= key.to_s.humanize %></span>
+            <span><%= value %>%</span>
+          </div>
+          <div class="progress" style="height:6px;">
+            <div class="progress-bar bg-<%= colors[key] %>" role="progressbar"
+                 style="width:<%= value %>%"></div>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="text-center mt-3">
+        <a href="<%= article_path(@yesterday_article) %>" class="btn btn-outline-dark btn-sm">Voir le débat complet</a>
+      </div>
+    </div>
+  </div>
+<% end %>
